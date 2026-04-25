@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JCF - Jeunes Créateurs de Futur</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg-primary: #0a0e27;
+    --bg-secondary: #141936;
+    --text-primary: #f4f1e8;
+    --accent-gold: #f5b544;
+    --accent-coral: #ff6b5b;
+  }
+  
+  * { -webkit-font-smoothing: antialiased; }
+  
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+  
+  .font-display {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+  }
+  
+  /* Animated gradient background */
+  .hero-bg {
+    background: radial-gradient(ellipse at top left, rgba(245, 181, 68, 0.15), transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(255, 107, 91, 0.15), transparent 50%),
+                radial-gradient(ellipse at center, rgba(88, 101, 242, 0.1), transparent 70%);
+  }
+  
+  /* Grid pattern */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(244, 241, 232, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 241, 232, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  
+  /* Floating orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: float 20s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -40px) scale(1.1); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+  
+  /* Marquee */
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  .marquee-content {
+    animation: marquee 40s linear infinite;
+  }
+  
+  /* Fade in animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .animate-fadeUp {
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+  
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Card hover effect */
+  .tilt-card {
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s;
+  }
+  
+  .tilt-card:hover {
+    transform: translateY(-8px);
+  }
+  
+  /* Button shine */
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s;
+  }
+  
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(245, 181, 68, 0.4);
+  }
+  
+  /* Counter number */
+  .counter-num {
+    font-variant-numeric: tabular-nums;
+  }
+  
+  /* Decorative line */
+  .decorative-line {
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    height: 1px;
+  }
+  
+  /* Member card */
+  .member-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(244, 241, 232, 0.1);
+    transition: all 0.4s ease;
+  }
+  
+  .member-card:hover {
+    border-color: rgba(245, 181, 68, 0.4);
+    background: linear-gradient(145deg, rgba(245, 181, 68, 0.08), rgba(255, 107, 91, 0.04));
+  }
+  
+  /* Scroll indicator */
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(8px); opacity: 1; }
+  }
+  
+  .scroll-indicator {
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  
+  /* Mobile menu */
+  .mobile-menu {
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+  
+  /* Noise texture */
+  .noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  
+  /* Link underline */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    transition: width 0.3s ease;
+  }
+  
+  .link-underline:hover::after {
+    width: 100%;
+  }
+  
+  /* Rotating badge */
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .rotate-slow {
+    animation: rotate 20s linear infinite;
+  }
+  
+  /* Pulse ring */
+  @keyframes pulseRing {
+    0% { transform: scale(0.9); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulseRing 2s ease-out infinite;
+  }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper w-full min-h-full relative"><!-- NAVIGATION -->
+   <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex items-center justify-between"><a href="#accueil" class="flex items-center gap-3 group">
+      <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#f5b544] to-[#ff6b5b] shadow-lg shadow-amber-500/30"><span class="font-display font-bold text-[#0a0e27] text-lg">JCF</span>
+      </div>
+      <div class="hidden sm:block">
+       <div class="font-display font-semibold text-base leading-tight">
+        Jeunes Créateurs
+       </div>
+       <div class="text-xs text-[#f5b544] tracking-widest uppercase">
+        de Futur
+       </div>
+      </div></a>
+     <div class="hidden lg:flex items-center gap-8"><a href="#accueil" class="link-underline text-sm font-medium">Accueil</a> <a href="#apropos" class="link-underline text-sm font-medium">À propos</a> <a href="#equipe" class="link-underline text-sm font-medium">Équipe</a> <a href="#activites" class="link-underline text-sm font-medium">Activités</a> <a href="#vision" class="link-underline text-sm font-medium">Vision</a> <a href="#contact" class="link-underline text-sm font-medium">Contact</a>
+     </div><a href="" target="_blank" rel="noopener noreferrer" id="nav-cta" class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f5b544] text-[#0a0e27] font-semibold text-sm hover:bg-[#f4c469] transition-colors"> <i data-lucide="message-circle" class="w-4 h-4"></i> Rejoindre </a> <button id="mobile-toggle" class="lg:hidden p-2" aria-label="Menu"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+    </nav>
+   </header><!-- MOBILE MENU -->
+   <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-[#0a0e27] lg:hidden">
+    <div class="flex flex-col h-full p-8">
+     <div class="flex justify-between items-center mb-12">
+      <div class="font-display font-bold text-xl">
+       JCF
+      </div><button id="mobile-close" aria-label="Fermer" class="p-2"> <i data-lucide="x" class="w-6 h-6"></i> </button>
+     </div>
+     <nav class="flex flex-col gap-6 text-2xl font-display"><a href="#accueil" class="mobile-link">Accueil</a> <a href="#apropos" class="mobile-link">À propos</a> <a href="#equipe" class="mobile-link">Équipe</a> <a href="#activites" class="mobile-link">Activités</a> <a href="#vision" class="mobile-link">Vision</a> <a href="#contact" class="mobile-link">Contact</a>
+     </nav><a href="" target="_blank" rel="noopener noreferrer" id="mobile-cta" class="mt-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#f5b544] text-[#0a0e27] font-semibold"> <i data-lucide="message-circle" class="w-5 h-5"></i> Rejoindre le forum </a>
+    </div>
+   </div><!-- HERO -->
+   <section id="accueil" class="relative min-h-[100%] hero-bg overflow-hidden pt-32 pb-20">
+    <div class="grid-pattern absolute inset-0"></div>
+    <div class="noise"></div><!-- Floating orbs -->
+    <div class="orb w-96 h-96 bg-[#f5b544]" style="top: 10%; left: -5%;"></div>
+    <div class="orb w-80 h-80 bg-[#ff6b5b]" style="bottom: 10%; right: -5%; animation-delay: -5s;"></div>
+    <div class="orb w-72 h-72 bg-indigo-500" style="top: 40%; right: 20%; animation-delay: -10s;"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10">
+     <div class="max-w-4xl">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 animate-fadeUp" style="animation-delay: 0.1s"><span class="relative flex w-2 h-2"> <span class="absolute inset-0 rounded-full bg-[#f5b544] animate-ping opacity-75"></span> <span class="relative rounded-full w-2 h-2 bg-[#f5b544]"></span> </span> <span class="text-xs font-medium tracking-wider uppercase">Depuis le 27 mai 2024</span>
+      </div>
+      <h1 class="font-display font-light text-5xl sm:text-6xl lg:text-8xl leading-[0.95] mb-8 animate-fadeUp" style="animation-delay: 0.2s"><span id="hero-title-1">Jeunes</span> <span class="block italic text-[#f5b544]" id="hero-title-2">Créateurs</span> <span class="block" id="hero-title-3">de Futur</span></h1>
+      <p id="hero-subtitle" class="text-lg sm:text-xl text-white/70 max-w-2xl mb-10 leading-relaxed animate-fadeUp" style="animation-delay: 0.3s">Une plateforme de talents, d'idées et d'action. Nous rassemblons jeunes innovateurs, entrepreneurs et visionnaires qui rêvent d'un avenir meilleur et s'engagent à le bâtir ensemble.</p>
+      <div class="flex flex-wrap gap-4 mb-16 animate-fadeUp" style="animation-delay: 0.4s"><a href="" target="_blank" rel="noopener noreferrer" id="hero-cta" class="btn-primary inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#f5b544] text-[#0a0e27] font-semibold"> <i data-lucide="message-circle" class="w-5 h-5"></i> Rejoindre le forum <i data-lucide="arrow-right" class="w-5 h-5"></i> </a> <a href="#apropos" class="inline-flex items-center gap-3 px-7 py-4 rounded-full border border-white/20 font-semibold hover:bg-white/5 transition-colors"> Découvrir JCF </a>
+      </div><!-- Motto -->
+      <div class="flex items-center gap-4 animate-fadeUp" style="animation-delay: 0.5s">
+       <div class="decorative-line w-16"></div>
+       <p id="hero-motto" class="font-display italic text-lg text-[#f5b544]">Innover aujourd'hui et transformer demain</p>
+      </div>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 animate-fadeUp" style="animation-delay: 0.6s">
+      <div>
+       <div class="counter-num font-display text-4xl lg:text-5xl font-semibold text-[#f5b544]" data-count="100">
+        0
+       </div>
+       <div class="text-sm text-white/60 mt-1">
+        Membres actifs
+       </div>
+      </div>
+      <div>
+       <div class="counter-num font-display text-4xl lg:text-5xl font-semibold text-[#f5b544]" data-count="15">
+        0
+       </div>
+       <div class="text-sm text-white/60 mt-1">
+        Ateliers organisés
+       </div>
+      </div>
+      <div>
+       <div class="counter-num font-display text-4xl lg:text-5xl font-semibold text-[#f5b544]" data-count="8">
+        0
+       </div>
+       <div class="text-sm text-white/60 mt-1">
+        Domaines explorés
+       </div>
+      </div>
+      <div>
+       <div class="counter-num font-display text-4xl lg:text-5xl font-semibold text-[#f5b544]" data-count="24">
+        0
+       </div>
+       <div class="text-sm text-white/60 mt-1">
+        Projets lancés
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator"><i data-lucide="chevron-down" class="w-6 h-6 text-white/40"></i>
+    </div>
+   </section><!-- MARQUEE -->
+   <section class="relative py-8 border-y border-white/10 bg-[#141936] overflow-hidden">
+    <div class="flex marquee-content whitespace-nowrap">
+     <div class="flex items-center gap-12 px-6"><span class="font-display italic text-2xl">Technologie</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Agriculture</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Arts</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Science</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Innovation</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Leadership</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Entrepreneuriat</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i>
+     </div>
+     <div class="flex items-center gap-12 px-6" aria-hidden="true"><span class="font-display italic text-2xl">Technologie</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Agriculture</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Arts</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Science</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Innovation</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Leadership</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i> <span class="font-display italic text-2xl">Entrepreneuriat</span> <i data-lucide="star" class="w-5 h-5 text-[#f5b544]"></i>
+     </div>
+    </div>
+   </section><!-- À PROPOS -->
+   <section id="apropos" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5b544]/10 border border-[#f5b544]/30 mb-6"><span class="text-xs font-semibold tracking-widest uppercase text-[#f5b544]">À Propos</span>
+       </div>
+       <h2 id="about-title" class="font-display font-light text-4xl lg:text-6xl leading-tight mb-8">Un <span class="italic text-[#f5b544]">espace</span> où les idées prennent vie</h2>
+       <p id="about-description" class="text-lg text-white/70 leading-relaxed mb-8">Créer un espace dynamique et inclusif où les talents émergents peuvent apprendre, collaborer et faire rayonner leurs projets dans des domaines variés tels que la technologie, l'agriculture, les arts, la science et bien plus encore.</p>
+       <div class="space-y-4">
+        <div class="flex gap-4 items-start">
+         <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[#f5b544]/10 border border-[#f5b544]/20 flex items-center justify-center"><i data-lucide="lightbulb" class="w-5 h-5 text-[#f5b544]"></i>
+         </div>
+         <div>
+          <h3 class="font-semibold mb-1">Innovation</h3>
+          <p class="text-white/60 text-sm">Des idées audacieuses transformées en projets concrets</p>
+         </div>
+        </div>
+        <div class="flex gap-4 items-start">
+         <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[#ff6b5b]/10 border border-[#ff6b5b]/20 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-[#ff6b5b]"></i>
+         </div>
+         <div>
+          <h3 class="font-semibold mb-1">Communauté</h3>
+          <p class="text-white/60 text-sm">Un réseau engagé de jeunes visionnaires</p>
+         </div>
+        </div>
+        <div class="flex gap-4 items-start">
+         <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center"><i data-lucide="rocket" class="w-5 h-5 text-indigo-400"></i>
+         </div>
+         <div>
+          <h3 class="font-semibold mb-1">Action</h3>
+          <p class="text-white/60 text-sm">De la réflexion à la réalisation de projets impactants</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="reveal relative"><!-- Decorative visual -->
+       <div class="relative aspect-square max-w-lg mx-auto"><!-- Rotating circle -->
+        <div class="absolute inset-0 rotate-slow">
+         <svg viewbox="0 0 200 200" class="w-full h-full"><defs>
+           <path id="circle-path" d="M 100, 100 m -80, 0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"></path>
+          </defs> <text fill="#f5b544" font-size="10" font-family="Outfit" letter-spacing="4">
+           <textpath href="#circle-path">
+            INNOVER AUJOURD'HUI • TRANSFORMER DEMAIN • INNOVER AUJOURD'HUI •
+           </textpath>
+          </text>
+         </svg>
+        </div><!-- Center content -->
+        <div class="absolute inset-12 rounded-full bg-gradient-to-br from-[#f5b544] via-[#ff6b5b] to-indigo-500 flex items-center justify-center shadow-2xl shadow-amber-500/30">
+         <div class="absolute inset-2 rounded-full bg-[#0a0e27] flex flex-col items-center justify-center text-center p-6">
+          <div class="font-display text-6xl font-bold bg-gradient-to-br from-[#f5b544] to-[#ff6b5b] bg-clip-text text-transparent">
+           JCF
+          </div>
+          <div class="text-xs tracking-[0.3em] text-white/60 uppercase mt-2">
+           Est. 2024
+          </div>
+          <div class="decorative-line w-12 my-3"></div>
+          <div class="font-display italic text-sm text-white/80">
+           Jeunes Créateurs<br>
+           de Futur
+          </div>
+         </div>
+        </div><!-- Floating badges -->
+        <div class="absolute -top-4 -right-4 w-20 h-20 rounded-2xl bg-[#141936] border border-white/10 flex items-center justify-center shadow-xl"><i data-lucide="sparkles" class="w-8 h-8 text-[#f5b544]"></i>
+        </div>
+        <div class="absolute -bottom-4 -left-4 w-20 h-20 rounded-2xl bg-[#141936] border border-white/10 flex items-center justify-center shadow-xl"><i data-lucide="globe" class="w-8 h-8 text-[#ff6b5b]"></i>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ÉQUIPE -->
+   <section id="equipe" class="relative py-24 lg:py-32 bg-[#141936]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+     <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5b544]/10 border border-[#f5b544]/30 mb-6"><span class="text-xs font-semibold tracking-widest uppercase text-[#f5b544]">L'équipe</span>
+      </div>
+      <h2 class="font-display font-light text-4xl lg:text-6xl leading-tight mb-6">Fondé par une équipe <span class="italic text-[#f5b544]">passionnée</span></h2>
+      <p class="text-white/70 text-lg">Des leaders engagés qui travaillent ensemble pour faire rayonner la jeunesse.</p>
+     </div><!-- Team 1 -->
+     <div class="mb-16 reveal">
+      <div class="flex items-center gap-4 mb-10">
+       <div class="w-10 h-10 rounded-full bg-[#f5b544] flex items-center justify-center font-display font-bold text-[#0a0e27]">
+        1
+       </div>
+       <h3 class="font-display text-2xl lg:text-3xl">Première équipe fondatrice</h3>
+       <div class="flex-1 h-px bg-gradient-to-r from-white/20 to-transparent"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="team1-grid"><!-- Team 1 members injected via JS -->
+      </div>
+     </div><!-- Team 2 -->
+     <div class="reveal">
+      <div class="flex items-center gap-4 mb-10">
+       <div class="w-10 h-10 rounded-full bg-[#ff6b5b] flex items-center justify-center font-display font-bold text-white">
+        2
+       </div>
+       <h3 class="font-display text-2xl lg:text-3xl">Deuxième équipe JCF</h3>
+       <div class="flex-1 h-px bg-gradient-to-r from-white/20 to-transparent"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="team2-grid"><!-- Team 2 members injected via JS -->
+      </div>
+     </div>
+    </div>
+   </section><!-- ACTIVITÉS -->
+   <section id="activites" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+     <div class="grid lg:grid-cols-12 gap-12 mb-16">
+      <div class="lg:col-span-5 reveal">
+       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5b544]/10 border border-[#f5b544]/30 mb-6"><span class="text-xs font-semibold tracking-widest uppercase text-[#f5b544]">Activités Clés</span>
+       </div>
+       <h2 class="font-display font-light text-4xl lg:text-6xl leading-tight mb-6">Ce que nous <span class="italic text-[#f5b544]">faisons</span></h2>
+       <p class="text-white/70 text-lg leading-relaxed">Une palette d'activités pensées pour éveiller les talents, stimuler la créativité et construire des ponts entre les esprits ambitieux.</p>
+      </div>
+      <div class="lg:col-span-7"></div>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="activities-grid"><!-- Activities injected via JS -->
+     </div>
+    </div>
+   </section><!-- VISION -->
+   <section id="vision" class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#f5b544]/10 via-transparent to-[#ff6b5b]/10"></div>
+    <div class="grid-pattern absolute inset-0 opacity-50"></div>
+    <div class="relative max-w-5xl mx-auto px-6 lg:px-10 text-center">
+     <div class="reveal">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5b544]/10 border border-[#f5b544]/30 mb-6"><span class="text-xs font-semibold tracking-widest uppercase text-[#f5b544]">Notre Vision</span>
+      </div><i data-lucide="quote" class="w-16 h-16 text-[#f5b544]/30 mx-auto mb-6"></i>
+      <p class="font-display font-light text-3xl md:text-5xl lg:text-6xl leading-tight mb-10">Encourager la jeunesse à prendre son destin en main par <span class="italic text-[#f5b544]">l'innovation</span>, le <span class="italic text-[#f5b544]">leadership</span> et l'engagement <span class="italic text-[#f5b544]">communautaire</span>.</p>
+      <div class="flex items-center justify-center gap-4 mb-8">
+       <div class="decorative-line w-24"></div>
+       <div class="w-2 h-2 rounded-full bg-[#f5b544]"></div>
+       <div class="decorative-line w-24"></div>
+      </div>
+      <p class="font-display italic text-xl text-white/80">"Innover aujourd'hui et transformer demain"</p>
+      <p class="text-sm tracking-widest uppercase text-[#f5b544] mt-2">— Devise JCF</p>
+     </div>
+    </div>
+   </section><!-- CONTACT / CTA -->
+   <section id="contact" class="relative py-24 lg:py-32 bg-[#141936]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+     <div class="relative rounded-3xl bg-gradient-to-br from-[#f5b544] via-[#ff8a5b] to-[#ff6b5b] p-1 reveal">
+      <div class="relative rounded-3xl bg-[#0a0e27] p-10 lg:p-20 overflow-hidden">
+       <div class="absolute top-0 right-0 w-96 h-96 bg-[#f5b544]/10 rounded-full blur-3xl"></div>
+       <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#ff6b5b]/10 rounded-full blur-3xl"></div>
+       <div class="relative grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+         <h2 class="font-display font-light text-4xl lg:text-6xl leading-tight mb-6">Rejoignez-nous et bâtissons ensemble un <span class="italic text-[#f5b544]">futur</span> inspiré.</h2>
+         <p class="text-white/70 text-lg mb-8">Un futur solidaire et durable, créé par et pour les jeunes visionnaires. Votre voix compte, votre talent mérite d'éclore.</p>
+         <div class="space-y-4"><a href="" target="_blank" rel="noopener noreferrer" id="contact-whatsapp" class="group flex items-center gap-4 p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+           <div class="relative w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center"><i data-lucide="message-circle" class="w-6 h-6 text-green-400"></i>
+           </div>
+           <div class="flex-1">
+            <div class="text-xs text-white/50 uppercase tracking-wider">
+             Forum WhatsApp
+            </div>
+            <div class="font-semibold">
+             Rejoindre la communauté
+            </div>
+           </div><i data-lucide="arrow-up-right" class="w-5 h-5 text-white/40 group-hover:text-[#f5b544] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"></i> </a> <a href="" id="contact-email-link" class="group flex items-center gap-4 p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+           <div class="w-12 h-12 rounded-xl bg-[#f5b544]/20 flex items-center justify-center"><i data-lucide="mail" class="w-6 h-6 text-[#f5b544]"></i>
+           </div>
+           <div class="flex-1">
+            <div class="text-xs text-white/50 uppercase tracking-wider">
+             Email
+            </div>
+            <div class="font-semibold" id="contact-email-display">
+             jeunescreateursdefuture@gmail.com
+            </div>
+           </div><i data-lucide="arrow-up-right" class="w-5 h-5 text-white/40 group-hover:text-[#f5b544] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"></i> </a>
+         </div>
+        </div>
+        <div class="relative"><!-- Visual: Stacked cards -->
+         <div class="relative h-96">
+          <div class="absolute top-0 right-0 w-64 rotate-6 p-6 rounded-2xl bg-gradient-to-br from-[#f5b544] to-[#ff8a5b] shadow-2xl">
+           <div class="text-[#0a0e27]"><i data-lucide="lightbulb" class="w-8 h-8 mb-4"></i>
+            <div class="font-display text-xl font-semibold mb-1">
+             Innover
+            </div>
+            <div class="text-xs opacity-80">
+             Aujourd'hui
+            </div>
+           </div>
+          </div>
+          <div class="absolute top-16 right-12 w-64 -rotate-3 p-6 rounded-2xl bg-[#141936] border border-white/10 shadow-2xl"><i data-lucide="users" class="w-8 h-8 mb-4 text-[#ff6b5b]"></i>
+           <div class="font-display text-xl font-semibold mb-1">
+            Collaborer
+           </div>
+           <div class="text-xs text-white/60">
+            Ensemble
+           </div>
+          </div>
+          <div class="absolute top-36 right-4 w-64 rotate-3 p-6 rounded-2xl bg-[#141936] border border-white/10 shadow-2xl"><i data-lucide="rocket" class="w-8 h-8 mb-4 text-indigo-400"></i>
+           <div class="font-display text-xl font-semibold mb-1">
+            Transformer
+           </div>
+           <div class="text-xs text-white/60">
+            Demain
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="relative border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+     <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+       <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#f5b544] to-[#ff6b5b]"><span class="font-display font-bold text-[#0a0e27]">JCF</span>
+        </div>
+        <div>
+         <div class="font-display font-semibold">
+          Jeunes Créateurs de Futur
+         </div>
+         <div class="text-xs text-[#f5b544]">
+          Depuis le 27 mai 2024
+         </div>
+        </div>
+       </div>
+       <p class="text-white/60 text-sm max-w-md leading-relaxed">Une plateforme de talents, d'idées et d'action. Innover aujourd'hui et transformer demain.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm uppercase tracking-widest text-[#f5b544]">Navigation</h4>
+       <ul class="space-y-2 text-sm text-white/60">
+        <li><a href="#accueil" class="hover:text-white transition-colors">Accueil</a></li>
+        <li><a href="#apropos" class="hover:text-white transition-colors">À propos</a></li>
+        <li><a href="#equipe" class="hover:text-white transition-colors">Équipe</a></li>
+        <li><a href="#activites" class="hover:text-white transition-colors">Activités</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-sm uppercase tracking-widest text-[#f5b544]">Contact</h4>
+       <ul class="space-y-2 text-sm text-white/60">
+        <li><a href="" id="footer-email" class="hover:text-white transition-colors break-all">jeunescreateursdefuture@gmail.com</a></li>
+        <li><a href="" target="_blank" rel="noopener noreferrer" id="footer-whatsapp" class="hover:text-white transition-colors">Forum WhatsApp</a></li>
+       </ul>
+      </div>
+     </div>
+     <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/40">
+      <div>
+       © 2024 Jeunes Créateurs de Futur. Tous droits réservés.
+      </div>
+      <div class="font-display italic text-[#f5b544]/70">
+       Innover aujourd'hui • Transformer demain
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+  // Default config
+  const defaultConfig = {
+    hero_title: "Jeunes Créateurs de Futur",
+    hero_subtitle: "Une plateforme de talents, d'idées et d'action. Nous rassemblons jeunes innovateurs, entrepreneurs et visionnaires qui rêvent d'un avenir meilleur et s'engagent à le bâtir ensemble.",
+    hero_motto: "Innover aujourd'hui et transformer demain",
+    about_title: "Un espace où les idées prennent vie",
+    about_description: "Créer un espace dynamique et inclusif où les talents émergents peuvent apprendre, collaborer et faire rayonner leurs projets dans des domaines variés tels que la technologie, l'agriculture, les arts, la science et bien plus encore.",
+    contact_email: "jeunescreateursdefuture@gmail.com",
+    whatsapp_link: "https://chat.whatsapp.com/BgfxcvVjBDt7ychXGtwC4R?mode=ac_t"
+  };
+  
+  // Team data
+  const team1 = [
+    { name: "Ing. Gauthier N'gimba", role: "Administrateur Général", initials: "GN", icon: "crown", color: "amber" },
+    { name: "Ing. Steve Muloway", role: "Consultant & Chargé médiatique", initials: "SM", icon: "megaphone", color: "coral" },
+    { name: "Héritier Mikiekie Alexandre", role: "Secrétaire Général", initials: "HM", icon: "file-text", color: "indigo" },
+    { name: "Grâce Jean-Baptiste Ebang Mbwess", role: "Responsable Communication, Image & Modération éditoriale", initials: "GE", icon: "sparkles", color: "amber" },
+    { name: "Moniteur Esaïe Akunda", role: "Encadrement Pédagogique", initials: "EA", icon: "graduation-cap", color: "coral" }
+  ];
+  
+  const team2 = [
+    { name: "Mr. Esaïe Akunda Luzolo", role: "Vice-secrétaire général & Représentant du Secrétariat général", initials: "EA", icon: "file-text", color: "indigo" },
+    { name: "Mme. Princilia Katheya Mfebe", role: "Présidente — Responsable des Finances & Affaires sociales", initials: "PK", icon: "crown", color: "amber" },
+    { name: "Mme. Ruth Ngingi", role: "Présidente adjointe — Finances & Affaires sociales", initials: "RN", icon: "heart", color: "coral" },
+    { name: "Mr. Trésor Manzila Kambamba", role: "Consultant — Stratégie & Relations internes et externes", initials: "TM", icon: "target", color: "indigo" },
+    { name: "Mr. Abiya Kayembe Onuk", role: "Responsable Communication & Marketing", initials: "AK", icon: "megaphone", color: "amber" },
+    { name: "Mr. Erick Mikanza Mabanza", role: "Directeur de Discipline (DD)", initials: "EM", icon: "shield", color: "coral" }
+  ];
+  
+  const activities = [
+    { icon: "message-square", title: "Discussions Thématiques", desc: "Des échanges riches autour de sujets qui façonnent notre avenir et stimulent la réflexion." },
+    { icon: "hammer", title: "Ateliers & Formations", desc: "Des sessions pratiques pour acquérir de nouvelles compétences et maîtriser des outils concrets." },
+    { icon: "trophy", title: "Concours d'Innovation", desc: "Des compétitions qui révèlent les talents et récompensent les idées les plus audacieuses." },
+    { icon: "palette", title: "Expositions Culturelles", desc: "Des vitrines pour célébrer l'art, la science et la créativité des jeunes créateurs." },
+    { icon: "network", title: "Réseautage Local", desc: "Bâtir des ponts solides entre les membres de notre communauté locale." },
+    { icon: "globe-2", title: "Connexions Internationales", desc: "Élargir les horizons avec des partenariats et échanges au-delà des frontières." }
+  ];
+  
+  const colorMap = {
+    amber: { bg: 'bg-[#f5b544]/10', border: 'border-[#f5b544]/30', text: 'text-[#f5b544]', grad: 'from-[#f5b544] to-[#ff8a5b]' },
+    coral: { bg: 'bg-[#ff6b5b]/10', border: 'border-[#ff6b5b]/30', text: 'text-[#ff6b5b]', grad: 'from-[#ff6b5b] to-[#ff8a5b]' },
+    indigo: { bg: 'bg-indigo-500/10', border: 'border-indigo-500/30', text: 'text-indigo-400', grad: 'from-indigo-500 to-purple-500' }
+  };
+  
+  function renderTeamMember(m) {
+    const c = colorMap[m.color];
+    return `
+      <div class="member-card rounded-2xl p-6 tilt-card">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="relative flex-shrink-0">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${c.grad} flex items-center justify-center font-display font-bold text-[#0a0e27] text-lg shadow-lg">
+              ${m.initials}
+            </div>
+            <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#0a0e27] border-2 border-[#141936] flex items-center justify-center">
+              <i data-lucide="${m.icon}" class="w-3 h-3 ${c.text}"></i>
+            </div>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-display font-semibold text-base leading-tight mb-1">${m.name}</h4>
+            <div class="text-xs ${c.text} uppercase tracking-wider font-semibold">${m.role.split('—')[0].split('&')[0].trim().split(' ').slice(0,2).join(' ')}</div>
+          </div>
+        </div>
+        <p class="text-sm text-white/60 leading-relaxed">${m.role}</p>
+      </div>
+    `;
+  }
+  
+  function renderActivity(a, i) {
+    const colors = ['amber', 'coral', 'indigo'];
+    const c = colorMap[colors[i % 3]];
+    return `
+      <div class="member-card rounded-2xl p-7 tilt-card group">
+        <div class="w-14 h-14 rounded-2xl ${c.bg} ${c.border} border flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+          <i data-lucide="${a.icon}" class="w-6 h-6 ${c.text}"></i>
+        </div>
+        <h3 class="font-display text-xl font-semibold mb-3">${a.title}</h3>
+        <p class="text-white/60 text-sm leading-relaxed">${a.desc}</p>
+        <div class="mt-5 pt-5 border-t border-white/5 flex items-center gap-2 text-xs ${c.text} font-semibold uppercase tracking-wider">
+          <span>0${(i+1).toString().padStart(2,'0')}</span>
+          <div class="flex-1 h-px bg-current opacity-30"></div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </div>
+      </div>
+    `;
+  }
+  
+  // Render dynamic content
+  document.getElementById('team1-grid').innerHTML = team1.map(renderTeamMember).join('');
+  document.getElementById('team2-grid').innerHTML = team2.map(renderTeamMember).join('');
+  document.getElementById('activities-grid').innerHTML = activities.map(renderActivity).join('');
+  
+  // Initialize Lucide
+  lucide.createIcons();
+  
+  // Apply config function
+  function applyConfig(config) {
+    const title = config.hero_title || defaultConfig.hero_title;
+    // Split hero title into 3 parts if possible
+    const parts = title.split(' ');
+    if (parts.length >= 3) {
+      document.getElementById('hero-title-1').textContent = parts[0];
+      document.getElementById('hero-title-2').textContent = parts[1];
+      document.getElementById('hero-title-3').textContent = parts.slice(2).join(' ');
+    } else {
+      document.getElementById('hero-title-1').textContent = title;
+      document.getElementById('hero-title-2').textContent = '';
+      document.getElementById('hero-title-3').textContent = '';
+    }
+    
+    document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+    document.getElementById('hero-motto').textContent = config.hero_motto || defaultConfig.hero_motto;
+    document.getElementById('about-title').innerHTML = (config.about_title || defaultConfig.about_title).replace(/espace/i, '<span class="italic text-[#f5b544]">espace</span>');
+    document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+    
+    const email = config.contact_email || defaultConfig.contact_email;
+    const whatsapp = config.whatsapp_link || defaultConfig.whatsapp_link;
+    
+    document.getElementById('contact-email-display').textContent = email;
+    document.getElementById('contact-email-link').href = `mailto:${email}`;
+    document.getElementById('footer-email').href = `mailto:${email}`;
+    document.getElementById('footer-email').textContent = email;
+    
+    document.getElementById('nav-cta').href = whatsapp;
+    document.getElementById('mobile-cta').href = whatsapp;
+    document.getElementById('hero-cta').href = whatsapp;
+    document.getElementById('contact-whatsapp').href = whatsapp;
+    document.getElementById('footer-whatsapp').href = whatsapp;
+  }
+  
+  // Element SDK init
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig: defaultConfig,
+      onConfigChange: async (config) => {
+        applyConfig(config);
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["hero_motto", config.hero_motto || defaultConfig.hero_motto],
+        ["about_title", config.about_title || defaultConfig.about_title],
+        ["about_description", config.about_description || defaultConfig.about_description],
+        ["contact_email", config.contact_email || defaultConfig.contact_email],
+        ["whatsapp_link", config.whatsapp_link || defaultConfig.whatsapp_link]
+      ])
+    });
+  }
+  
+  // Apply initial config
+  applyConfig(defaultConfig);
+  
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('bg-[#0a0e27]/80', 'backdrop-blur-xl', 'border-b', 'border-white/10');
+    } else {
+      navbar.classList.remove('bg-[#0a0e27]/80', 'backdrop-blur-xl', 'border-b', 'border-white/10');
+    }
+  });
+  
+  // Mobile menu
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileClose = document.getElementById('mobile-close');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  mobileToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+  
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  
+  // Reveal on scroll
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  
+  revealElements.forEach(el => revealObserver.observe(el));
+  
+  // Counter animation
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        const duration = 2000;
+        const start = performance.now();
+        
+        function update(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(target * eased) + '+';
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  counters.forEach(c => counterObserver.observe(c));
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f1c5fd044b273c0',t:'MTc3NzEwOTkwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
